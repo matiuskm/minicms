@@ -28,7 +28,7 @@ class HtmlSanitizer
         $c->set('HTML.Doctype', 'HTML 4.01 Transitional');
         $c->set('Cache.SerializerPath', $cache);
         $c->set('HTML.DefinitionID', 'mini-cms');
-        $c->set('HTML.DefinitionRev', 1);
+        $c->set('HTML.DefinitionRev', 2);
 
         $c->set('HTML.Allowed', implode(',', [
             'p[style]', 'br', 'h2[style]', 'h3[style]', 'h4[style]',
@@ -43,7 +43,6 @@ class HtmlSanitizer
         // BR-15: only these schemes; external images/resources are dropped (same-origin paths only).
         $c->set('URI.AllowedSchemes', ['http' => true, 'https' => true, 'mailto' => true]);
         $c->set('URI.DisableExternalResources', true);
-        $c->set('HTML.Nofollow', true);
         $c->set('HTML.TargetNoopener', true);
         $c->set('HTML.TargetNoreferrer', true);
         $c->set('Attr.AllowedFrameTargets', ['_blank']);
@@ -53,6 +52,7 @@ class HtmlSanitizer
             $def->addElement('figcaption', 'Inline', 'Flow', 'Common');
             $def->addAttribute('div', 'data-embed', 'Enum#youtube,vimeo');
             $def->addAttribute('div', 'data-id', new EmbedIdAttrDef);
+            $def->addBlankElement('a')->attr_transform_post[] = new NofollowExternal;
         }
 
         $this->purifier = new HTMLPurifier($c);

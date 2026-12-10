@@ -33,6 +33,8 @@ class Setting extends Model
     public const DEFAULTS = [
         'site_name' => null, // falls back to APP_NAME
         'tagline' => '',
+        'title_site_position' => 'end', // site name at the 'start' or 'end' of the page <title>
+        'title_separator' => '|',
         'logo_media_id' => null,
         'favicon_media_id' => null,
         'content_language' => 'en',

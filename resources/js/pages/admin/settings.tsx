@@ -15,6 +15,8 @@ const breadcrumbs: BreadcrumbItem[] = [{ title: 'Site settings', href: '/admin/s
 type Settings = {
     site_name: string;
     tagline: string;
+    title_site_position: 'start' | 'end';
+    title_separator: string;
     logo_media_id: number | null;
     favicon_media_id: number | null;
     content_language: string;
@@ -104,6 +106,28 @@ export default function SettingsPage({ settings, logo: logo0, favicon: favicon0,
                     <Field id="tagline" label="Tagline" error={e.tagline}>
                         <Input id="tagline" value={form.data.tagline} maxLength={160} onChange={(ev) => form.setData('tagline', ev.target.value)} />
                     </Field>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <Field id="title_site_position" label="Site name in page title" error={e.title_site_position}>
+                            <select
+                                id="title_site_position"
+                                className="border-input h-9 w-full rounded-md border bg-transparent px-3 text-sm"
+                                value={form.data.title_site_position}
+                                onChange={(ev) => form.setData('title_site_position', ev.target.value as 'start' | 'end')}
+                            >
+                                <option value="end">At the end: Page title | Site name</option>
+                                <option value="start">At the start: Site name | Page title</option>
+                            </select>
+                        </Field>
+                        <Field id="title_separator" label="Title separator" hint="Up to 5 characters, e.g. | or - or –" error={e.title_separator}>
+                            <Input
+                                id="title_separator"
+                                value={form.data.title_separator}
+                                maxLength={5}
+                                className="max-w-32"
+                                onChange={(ev) => form.setData('title_separator', ev.target.value)}
+                            />
+                        </Field>
+                    </div>
                     <Field id="logo" label="Logo" hint="Replaces the site name in the header." error={e.logo_media_id}>
                         {image(logo, setLogo, 'logo_media_id', 'logo')}
                     </Field>
