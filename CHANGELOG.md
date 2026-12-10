@@ -9,6 +9,7 @@ Definition of Done (PRD section 11) is met.
 ## [1.9.1] - 2026-12-10 — Security advisories
 ### Security
 - Composer dependencies updated to fix the published advisories in `laravel/framework`, `nesbot/carbon` and Symfony.
+- npm dev dependencies updated (`cross-spawn`, `minimatch`) so the dependency audit passes.
 
 ## [1.9.0] - 2026-12-10 — SEO titles, links and Person schema
 ### Added
