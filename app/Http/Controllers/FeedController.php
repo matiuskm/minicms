@@ -31,9 +31,6 @@ class FeedController extends Controller
             foreach (Tag::whereHas('posts', fn ($q) => $q->published())->get(['slug']) as $t) {
                 $urls[] = ['loc' => $this->abs("/tag/{$t->slug}")];
             }
-            foreach (User::where('status', 'active')->whereHas('posts', fn ($q) => $q->published())->get(['author_slug']) as $u) {
-                $urls[] = ['loc' => $this->abs("/author/{$u->author_slug}")];
-            }
 
             $body = collect($urls)->map(fn ($u) => '<url><loc>'.e($u['loc']).'</loc>'
                 .(isset($u['lastmod']) ? '<lastmod>'.$u['lastmod']->toIso8601String().'</lastmod>' : '').'</url>')->implode("\n");

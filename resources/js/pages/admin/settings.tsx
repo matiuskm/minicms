@@ -17,6 +17,10 @@ type Settings = {
     tagline: string;
     title_site_position: 'start' | 'end';
     title_separator: string;
+    person_job_title: string;
+    person_org_name: string;
+    person_org_url: string;
+    person_same_as: string;
     logo_media_id: number | null;
     favicon_media_id: number | null;
     content_language: string;
@@ -146,6 +150,31 @@ export default function SettingsPage({ settings, logo: logo0, favicon: favicon0,
                             maxLength={20}
                             className="max-w-40"
                             onChange={(ev) => form.setData('content_language', ev.target.value)}
+                        />
+                    </Field>
+                </section>
+
+                <section className="bg-card space-y-4 rounded-xl border p-5 shadow-xs">
+                    <h2 className="font-semibold">Person (search engines)</h2>
+                    <p className="text-muted-foreground text-sm">Describes the site owner in the homepage structured data (schema.org Person). The site name is used as the person's name.</p>
+                    <Field id="person_job_title" label="Job title" error={e.person_job_title}>
+                        <Input id="person_job_title" value={form.data.person_job_title} maxLength={80} onChange={(ev) => form.setData('person_job_title', ev.target.value)} />
+                    </Field>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <Field id="person_org_name" label="Works for (organization)" error={e.person_org_name}>
+                            <Input id="person_org_name" value={form.data.person_org_name} maxLength={80} onChange={(ev) => form.setData('person_org_name', ev.target.value)} />
+                        </Field>
+                        <Field id="person_org_url" label="Organization website" error={e.person_org_url}>
+                            <Input id="person_org_url" value={form.data.person_org_url} maxLength={255} placeholder="https://" onChange={(ev) => form.setData('person_org_url', ev.target.value)} />
+                        </Field>
+                    </div>
+                    <Field id="person_same_as" label="Profile links (sameAs)" hint="One https:// address per line: LinkedIn, GitHub, your company site." error={e.person_same_as}>
+                        <textarea
+                            id="person_same_as"
+                            rows={4}
+                            className="border-input w-full rounded-md border bg-transparent px-3 py-2 text-sm"
+                            value={form.data.person_same_as}
+                            onChange={(ev) => form.setData('person_same_as', ev.target.value)}
                         />
                     </Field>
                 </section>

@@ -136,3 +136,13 @@ test('TC-F03-04 preview endpoint applies the same sanitizing for writers and adm
 test('preview endpoint needs a login', function () {
     $this->postJson('/content/preview', ['html' => '<p>x</p>'])->assertUnauthorized();
 });
+
+test('migration strips nofollow from own links already stored', function () {
+    $post = \App\Models\Post::factory()->create();
+    \Illuminate\Support\Facades\DB::table('posts')->where('id', $post->id)->update(['body' => '<p><a href="/x" rel="nofollow">in</a> <a href="https://example.com" rel="nofollow">out</a></p>']);
+
+    (require database_path('migrations/2026_12_10_120000_strip_nofollow_from_own_links.php'))->up();
+
+    $body = \Illuminate\Support\Facades\DB::table('posts')->where('id', $post->id)->value('body');
+    expect($body)->toContain('<a href="/x">in</a>')->and($body)->toContain('rel="nofollow"');
+});

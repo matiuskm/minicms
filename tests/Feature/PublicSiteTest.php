@@ -223,6 +223,25 @@ test('page title position and separator come from settings', function () {
     $this->get('/blog/seo')->assertInertia(fn ($p) => $p->where('seo.title', 'Essos – Plain title'));
 });
 
+test('homepage Person schema carries job, employer and profiles; Article author links to it', function () {
+    Setting::put(['site_name' => 'Jane Doe', 'person_job_title' => 'Engineer', 'person_org_name' => 'Acme', 'person_org_url' => 'https://acme.test',
+        'person_same_as' => "https://github.com/jane\nhttps://acme.test"]);
+
+    $this->get('/')->assertInertia(fn ($p) => $p->where('seo.jsonld.@type', 'Person')->where('seo.jsonld.jobTitle', 'Engineer')
+        ->where('seo.jsonld.worksFor.name', 'Acme')->where('seo.jsonld.worksFor.url', 'https://acme.test')->where('seo.jsonld.sameAs', ['https://github.com/jane', 'https://acme.test']));
+
+    live(['slug' => 'p1']);
+    $this->get('/blog/p1')->assertInertia(fn ($p) => $p->where('seo.jsonld.author.url', url('/'))->missing('seo.jsonld.publisher'));
+});
+
+test('author pages are noindex and left out of the sitemap', function () {
+    $post = live(['slug' => 'by-author'])->first();
+    $slug = $post->author->author_slug;
+
+    $this->get("/author/{$slug}")->assertInertia(fn ($p) => $p->where('seo.noindex', true));
+    $this->get('/sitemap.xml')->assertDontSee("/author/{$slug}", false);
+});
+
 test('JSON-LD cannot break out of its script tag', function () {
     live(['slug' => 'xss', 'title' => 'Hi </script><script>alert(1)</script>']);
 

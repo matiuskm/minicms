@@ -6,6 +6,14 @@ Definition of Done (PRD section 11) is met.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-10 — Person schema settings, author pages out of search
+### Added
+- Site settings: job title, employer and profile links (sameAs) for the homepage Person structured data.
+### Changed
+- Article structured data: the author links to the homepage (`url`) and the `publisher` block is gone (it repeated the author as an Organization).
+- Author pages are `noindex` and no longer listed in `sitemap.xml`.
+- The editor no longer writes `rel="nofollow"` on links, and a migration re-sanitizes stored posts, pages and home sections so links to this site and `zarvenio.id` lose the nofollow they were saved with.
+
 ## [1.9.1] - 2026-12-10 — Security advisories
 ### Security
 - Composer dependencies updated to fix the published advisories in `laravel/framework`, `nesbot/carbon` and Symfony.
