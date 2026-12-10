@@ -6,6 +6,10 @@ Definition of Done (PRD section 11) is met.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-10 — Security advisories
+### Security
+- Composer dependencies updated to fix the published advisories in `laravel/framework`, `nesbot/carbon` and Symfony.
+
 ## [1.9.0] - 2026-12-10 — SEO titles, links and Person schema
 ### Added
 - Site settings: choose whether the site name goes at the start or end of the page title, and the separator (default: `Page title | Site name`).
