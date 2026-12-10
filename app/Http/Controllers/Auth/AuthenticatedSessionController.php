@@ -71,7 +71,9 @@ class AuthenticatedSessionController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
-        AuditLog::record('logout');
+        if (Auth::check()) {
+            AuditLog::record('logout');
+        }
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
