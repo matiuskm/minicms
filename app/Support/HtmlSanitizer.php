@@ -27,6 +27,10 @@ class HtmlSanitizer
         $c->set('Core.Encoding', 'UTF-8');
         $c->set('HTML.Doctype', 'HTML 4.01 Transitional');
         $c->set('Cache.SerializerPath', $cache);
+        // The updater runs migrations as the deploy user while the web user owns this cache; if it is not writable, skip caching instead of failing.
+        if (! is_writable($cache) || (is_dir("{$cache}/HTML") && ! is_writable("{$cache}/HTML"))) {
+            $c->set('Cache.DefinitionImpl', null);
+        }
         $c->set('HTML.DefinitionID', 'mini-cms');
         $c->set('HTML.DefinitionRev', 2);
 
