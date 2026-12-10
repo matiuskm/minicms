@@ -6,6 +6,13 @@ Definition of Done (PRD section 11) is met.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-10 — SEO titles, links and Person schema
+### Added
+- Site settings: choose whether the site name goes at the start or end of the page title, and the separator (default: `Page title | Site name`).
+- The homepage emits schema.org `Person` JSON-LD.
+### Changed
+- Links to this site and to `zarvenio.id` no longer get `rel="nofollow"` (rich text, menu and header/CTA buttons); other external links still do.
+
 ## [1.8.1] - 2026-11-24 — Site name no longer repeated in titles
 ### Fixed
 - Site names with `'`, `"`, `&`, `<` or `>` were added a second time to public page titles in the browser (`Site | Page - Site`), a regression from the Inertia 3 upgrade in 1.8.0.
