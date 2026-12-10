@@ -35,6 +35,10 @@ class Setting extends Model
         'tagline' => '',
         'title_site_position' => 'end', // site name at the 'start' or 'end' of the page <title>
         'title_separator' => '|',
+        'person_job_title' => '',
+        'person_org_name' => '',
+        'person_org_url' => '',
+        'person_same_as' => '', // one profile URL per line
         'logo_media_id' => null,
         'favicon_media_id' => null,
         'content_language' => 'en',

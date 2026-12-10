@@ -76,7 +76,7 @@ class PublicController extends Controller
             return $this->redirectOrFail($request);
         }
 
-        return $this->archive($request, $author->publicName(), null, fn ($q) => $q->where('author_id', $author->id), "/author/{$slug}", "author.{$slug}");
+        return $this->archive($request, $author->publicName(), null, fn ($q) => $q->where('author_id', $author->id), "/author/{$slug}", "author.{$slug}", noindex: true);
     }
 
     public function search(Request $request): Response
@@ -176,7 +176,7 @@ class PublicController extends Controller
         return $this->render('public/page', ['page' => $data['page']], $data['seo'], $request, canonical: "/{$slug}");
     }
 
-    private function archive(Request $request, string $heading, ?string $intro, callable $scope, string $path, string $cacheKey, bool $list = false): Response
+    private function archive(Request $request, string $heading, ?string $intro, callable $scope, string $path, string $cacheKey, bool $list = false, bool $noindex = false): Response
     {
         $page = $this->pageNumber($request);
         $request->attributes->set('analytics.key', str_replace('.', ':', $cacheKey));
@@ -195,7 +195,7 @@ class PublicController extends Controller
 
         abort_if($data === null, 404);
 
-        return $this->render('public/archive', $data, ['title' => $heading, 'description' => $intro], $request, canonical: $page > 1 ? "{$path}?page={$page}" : $path);
+        return $this->render('public/archive', $data, ['title' => $heading, 'description' => $intro, 'noindex' => $noindex], $request, canonical: $page > 1 ? "{$path}?page={$page}" : $path);
     }
 
     /** Published posts, newest first, with just the columns and relations the cards use. */
@@ -270,6 +270,11 @@ class PublicController extends Controller
                 'description' => $site['tagline'],
                 'url' => $url,
                 'image' => ($site['logo']['src'] ?? null) ? url($site['logo']['src']) : null,
+                'jobTitle' => Setting::get('person_job_title') ?: null,
+                'worksFor' => Setting::get('person_org_name') ? array_filter([
+                    '@type' => 'Organization', 'name' => Setting::get('person_org_name'), 'url' => Setting::get('person_org_url') ?: null,
+                ]) : null,
+                'sameAs' => array_map('trim', preg_split('/\R/', (string) Setting::get('person_same_as'), -1, PREG_SPLIT_NO_EMPTY)) ?: null,
             ]);
         }
 
@@ -285,8 +290,7 @@ class PublicController extends Controller
             'image' => isset($seo['image']) ? [url($seo['image'])] : null,
             'datePublished' => $seo['published'] ?? null,
             'dateModified' => $seo['modified'] ?? null,
-            'author' => ['@type' => 'Person', 'name' => $seo['author'] ?? $site['name']],
-            'publisher' => ['@type' => 'Organization', 'name' => $site['name']],
+            'author' => ['@type' => 'Person', 'name' => $seo['author'] ?? $site['name'], 'url' => url('/')],
             'mainEntityOfPage' => $url,
         ]);
     }

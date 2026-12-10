@@ -79,7 +79,7 @@ export function RichEditor({ value, onChange, canEditSource = false }: Props) {
 
     const editor = useEditor({
         extensions: [
-            StarterKit.configure({ heading: { levels: [2, 3, 4] }, link: { openOnClick: false, autolink: false } }),
+            StarterKit.configure({ heading: { levels: [2, 3, 4] }, link: { openOnClick: false, autolink: false, HTMLAttributes: { rel: null } } }),
             TextAlign.configure({ types: ['heading', 'paragraph'] }),
             TableExt.configure({ resizable: false }),
             TableRow,

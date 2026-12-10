@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 function settingsPayload(array $o = []): array
 {
     return [...[
-        'site_name' => 'Essos', 'tagline' => 'Stories', 'title_site_position' => 'end', 'title_separator' => '|', 'logo_media_id' => null, 'favicon_media_id' => null,
+        'site_name' => 'Essos', 'tagline' => 'Stories', 'title_site_position' => 'end', 'title_separator' => '|', 'person_job_title' => '', 'person_org_name' => '', 'person_org_url' => '', 'person_same_as' => '', 'logo_media_id' => null, 'favicon_media_id' => null,
         'content_language' => 'en', 'posts_per_page' => 6, 'cta_label' => '', 'cta_url' => '', 'pdf_max_mb' => 10,
         'mail_from_name' => '', 'mail_from_address' => '', 'maintenance_mode' => false,
         'analytics_enabled' => true, 'analytics_retention_days' => 90,
