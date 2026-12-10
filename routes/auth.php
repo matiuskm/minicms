@@ -28,5 +28,6 @@ Route::prefix(config('cms.auth_prefix'))->middleware('guest')->group(function ()
         ->middleware('throttle:password-reset')->name('invite.store');
 });
 
-Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
-    ->middleware('auth')->name('logout');
+// Logging out is idempotent: a session that already expired must land on the home page, not on a 404 (sign-in address can be hidden).
+Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+Route::get('logout', fn () => redirect('/'));

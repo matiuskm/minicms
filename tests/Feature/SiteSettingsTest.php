@@ -166,3 +166,8 @@ test('the dashboard shows role-scoped counts', function () {
     $this->actingAs($writer)->get('/dashboard')->assertOk()->assertInertia(fn ($p) => $p->component('dashboard')->where('counts.draft', 1));
     $this->actingAs(adminUser())->get('/dashboard')->assertInertia(fn ($p) => $p->where('counts.draft', 2));
 });
+
+test('logging out without a session, or opening /logout, lands on the home page instead of a 404', function () {
+    $this->post('/logout')->assertRedirect('/');
+    $this->get('/logout')->assertRedirect('/');
+});

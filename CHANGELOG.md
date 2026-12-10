@@ -6,6 +6,10 @@ Definition of Done (PRD section 11) is met.
 
 ## [Unreleased]
 
+## [1.10.2] - 2026-12-10 — Logout after the session expired
+### Fixed
+- Clicking Log out after the session had already expired (or was ended in another tab) opened `/logout` as a 404. Logging out is now harmless without a session, and `GET /logout` redirects home.
+
 ## [1.10.1] - 2026-12-10 — Update no longer stops on the sanitizer cache
 ### Fixed
 - 1.10.0's migration failed when the update ran as a different user than the web server ("not writable. Please chmod to 775"): the HTML sanitizer now skips its definition cache when that folder is not writable instead of failing. The site was never switched, so nothing was left half-updated.
