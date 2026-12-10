@@ -34,6 +34,8 @@ class SettingsController extends Controller
         $data = $request->validate([
             'site_name' => ['nullable', 'string', 'max:60'],
             'tagline' => ['nullable', 'string', 'max:160'],
+            'title_site_position' => ['required', 'in:start,end'],
+            'title_separator' => ['required', 'string', 'max:5'],
             'logo_media_id' => ['nullable', 'integer', $image],
             'favicon_media_id' => ['nullable', 'integer', $image],
             'content_language' => ['required', 'string', 'regex:/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/'],

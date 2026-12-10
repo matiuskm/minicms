@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { externalRel } from '@/lib/external-rel';
 
 import { Pager, type PagerData } from '@/components/public/pager';
 import { Meta, PostCard, type Card } from '@/components/public/post-card';
@@ -30,7 +31,7 @@ export type Section =
 
 function LinkButton({ button }: { button: Button }) {
     return button.external ? (
-        <a className="site-button" href={button.url} rel="noopener noreferrer nofollow">
+        <a className="site-button" href={button.url} rel={externalRel(button.url)}>
             {button.label}
         </a>
     ) : (

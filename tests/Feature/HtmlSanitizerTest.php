@@ -86,6 +86,12 @@ test('TC-F03-03 external links get rel noopener noreferrer nofollow', function (
     expect(clean('<a href="https://example.com">x</a>'))->toContain('nofollow');
 });
 
+test('own-domain links stay followable', function () {
+    expect(clean('<a href="https://zarvenio.id/x">x</a>'))->not->toContain('nofollow');
+    expect(clean('<a href="https://www.zarvenio.id/x">x</a>'))->not->toContain('nofollow');
+    expect(clean('<a href="/blog">x</a>'))->not->toContain('nofollow');
+});
+
 test('only http, https and mailto links survive; relative links are kept', function () {
     expect(clean('<a href="mailto:a@example.com">m</a>'))->toContain('mailto:a@example.com');
     expect(clean('<a href="/files/0b0e0c1e-0000-4000-8000-000000000000">pdf</a>'))->toContain('href="/files/');

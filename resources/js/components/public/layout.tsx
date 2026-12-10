@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { type ReactNode } from 'react';
+import { externalRel } from '@/lib/external-rel';
 
 import { SeoHead, type Seo } from '@/components/public/seo';
 import { type SharedData } from '@/types';
@@ -25,7 +26,7 @@ const FALLBACK: Site = { name: 'Site', tagline: '', language: 'en', logo: null, 
 
 function NavLink({ item }: { item: MenuLink }) {
     return item.external ? (
-        <a href={item.href} rel="noopener noreferrer nofollow">
+        <a href={item.href} rel={externalRel(item.href)}>
             {item.label}
         </a>
     ) : (

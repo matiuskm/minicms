@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Redirect;
+use App\Models\Setting;
 use App\Models\Tag;
 use App\Models\User;
 use App\Support\ContentRenderer;
@@ -243,7 +244,7 @@ class PublicController extends Controller
             'theme' => PublicData::theme(),
             'seo' => [
                 ...$seo,
-                'title' => $title ? "{$site['name']} | {$title}" : ($site['tagline'] ? "{$site['name']} — {$site['tagline']}" : $site['name']),
+                'title' => $title ? $this->pageTitle($title, $site['name']) : ($site['tagline'] ? "{$site['name']} — {$site['tagline']}" : $site['name']),
                 'canonical' => url($canonical),
                 'image' => isset($seo['image']) ? url($seo['image']) : null,
                 'jsonld' => $this->jsonLd($seo, $site, url($canonical)),
@@ -252,8 +253,26 @@ class PublicController extends Controller
     }
 
     /** @return array<string, mixed>|null */
+    private function pageTitle(string $title, string $name): string
+    {
+        $parts = Setting::get('title_site_position') === 'start' ? [$name, $title] : [$title, $name];
+
+        return implode(' '.trim((string) Setting::get('title_separator')).' ', $parts);
+    }
+
     private function jsonLd(array $seo, array $site, string $url): ?array
     {
+        if ($url === url('/')) {
+            return array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'Person',
+                'name' => $site['name'],
+                'description' => $site['tagline'],
+                'url' => $url,
+                'image' => ($site['logo']['src'] ?? null) ? url($site['logo']['src']) : null,
+            ]);
+        }
+
         if (($seo['type'] ?? null) !== 'article') {
             return null;
         }
